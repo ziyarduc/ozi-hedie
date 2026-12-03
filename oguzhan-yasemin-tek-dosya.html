@@ -3,527 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#FAF6F4" />
+  <meta name="theme-color" content="#9F4A54" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Oğuzhan & Yasemin" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6F4'/%3E%3Cpath d='M32 52l-3.1-2.8C17.8 39.2 10.5 32.6 10.5 24.5 10.5 17.9 15.7 12.7 22.3 12.7c3.7 0 7.3 1.7 9.7 4.5 2.4-2.8 6-4.5 9.7-4.5 6.6 0 11.8 5.2 11.8 11.8 0 8.1-7.3 14.7-18.4 24.7L32 52z' fill='%239F4A54'/%3E%3C/svg%3E" />
   <title>Oğuzhan &amp; Yasemin — Sana Özel (Tek Dosya)</title>
   <style>
     :root {
-      --bg-cream: #FAF6F4;
-      --bg-blush: #F4E6E4;
+      --bg-page: #FAF6F4;
+      --bg-grad-1: rgba(212, 155, 158, 0.28);
+      --bg-grad-2: rgba(244, 230, 228, 0.85);
+      --bg-grad-3: rgba(161, 98, 7, 0.08);
       --ink-primary: #1C1917;
       --ink-secondary: #574C4A;
-      --rose-accent: #9F4A54;
-      --rose-hover: #883B44;
-      --rose-soft: #D49B9E;
+      --accent: #9F4A54;
+      --accent-hover: #883B44;
+      --accent-fg: #FFFFFF;
+      --accent-soft: rgba(159, 74, 84, 0.12);
       --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-pill: rgba(255, 255, 255, 0.82);
       --glass-border: rgba(255, 255, 255, 0.9);
+      --cell-bg: rgba(255, 255, 255, 0.74);
       --glass-shadow: 0 20px 50px -15px rgba(159, 74, 84, 0.14);
-      --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+      --petal-color: #D49B9E;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    [data-theme="dark"] {
+      --bg-page: #0F1021;
+      --bg-grad-1: rgba(226, 149, 158, 0.14);
+      --bg-grad-2: rgba(45, 34, 66, 0.7);
+      --bg-grad-3: rgba(229, 193, 123, 0.12);
+      --ink-primary: #F5EFEA;
+      --ink-secondary: #C5B9B8;
+      --accent: #E2959E;
+      --accent-hover: #ECAAB2;
+      --accent-fg: #15121D;
+      --accent-soft: rgba(226, 149, 158, 0.16);
+      --glass-bg: rgba(24, 25, 48, 0.76);
+      --glass-pill: rgba(30, 31, 58, 0.84);
+      --glass-border: rgba(229, 193, 123, 0.22);
+      --cell-bg: rgba(15, 16, 33, 0.65);
+      --glass-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.45);
+      --petal-color: #E5C17B;
     }
 
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: var(--font-sans);
-      background-color: var(--bg-cream);
+      background-color: var(--bg-page);
       color: var(--ink-primary);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
       background-image:
-        radial-gradient(circle at 12% 15%, rgba(212, 155, 158, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 88% 20%, rgba(244, 230, 228, 0.85) 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(161, 98, 7, 0.08) 0%, transparent 55%);
+        radial-gradient(circle at 12% 15%, var(--bg-grad-1) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, var(--bg-grad-2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, var(--bg-grad-3) 0%, transparent 55%);
     }
 
-    .container {
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 16px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      border-radius: 24px;
-    }
-
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(159, 74, 84, 0.14);
-      border-radius: 9999px;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
-
-    button:focus-visible {
-      outline: 2px solid var(--rose-accent);
-      outline-offset: 2px;
-    }
-
+    .container { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 2; }
+    .glass-card { background: var(--glass-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); border-radius: 24px; }
+    .glass-pill { background: var(--glass-pill); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--glass-border); border-radius: 9999px; }
+    .cell-bg { background: var(--cell-bg); border: 1px solid var(--glass-border); }
     .hidden { display: none !important; }
 
-    /* Intro Overlay */
-    .intro-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: rgba(250, 246, 244, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      transition: opacity 0.45s ease;
-    }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    .intro-overlay.is-closing {
-      opacity: 0;
-      pointer-events: none;
-    }
+    /* Intro */
+    .intro-overlay { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg-page); transition: opacity 0.45s ease; }
+    .intro-overlay.is-closing { opacity: 0; pointer-events: none; }
+    .intro-card { max-width: 380px; width: 100%; padding: 32px 28px; text-align: center; }
+    .seal-badge { width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+    .eyebrow { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.22em; color: var(--accent); font-weight: 600; }
+    .intro-title { margin: 8px 0; font-family: var(--font-serif); font-size: 34px; font-weight: 600; }
+    .intro-desc { margin: 0 0 24px; font-size: 14px; line-height: 1.6; color: var(--ink-secondary); }
 
-    .intro-card {
-      max-width: 380px;
-      width: 100%;
-      padding: 32px 28px;
-      text-align: center;
-    }
-
-    .seal-badge {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      background: rgba(159, 74, 84, 0.12);
-      color: var(--rose-accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .eyebrow {
-      margin: 0;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: var(--rose-accent);
-      font-weight: 600;
-    }
-
-    .intro-title {
-      margin: 8px 0;
-      font-family: var(--font-serif);
-      font-size: 34px;
-      font-weight: 600;
-    }
-
-    .intro-desc {
-      margin: 0 0 24px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--ink-secondary);
-    }
-
-    .btn-primary {
-      min-height: 46px;
-      padding: 12px 24px;
-      border-radius: 9999px;
-      background: var(--rose-accent);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 10px 24px -8px rgba(159, 74, 84, 0.45);
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn-primary:hover { background: var(--rose-hover); }
+    .btn-primary { min-height: 44px; padding: 10px 20px; border-radius: 9999px; background: var(--accent); color: var(--accent-fg); font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.2s ease, transform 0.15s ease; }
+    .btn-primary:hover { opacity: 0.92; }
     .btn-primary:active { transform: scale(0.98); }
-
-    .btn-secondary {
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 9999px;
-      color: var(--ink-primary);
-      font-size: 13px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s ease;
-    }
-
-    .btn-secondary:hover { background: #fff; }
+    .btn-secondary { min-height: 44px; padding: 10px 16px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 
     /* Header */
-    header.site-header {
-      padding-top: 20px;
-      padding-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(159, 74, 84, 0.12);
-      color: var(--rose-accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink-secondary);
-    }
+    header.site-header { padding-top: 20px; padding-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .brand-name { margin: 0; font-family: var(--font-serif); font-size: 20px; font-weight: 600; line-height: 1.1; }
+    .brand-sub { margin: 2px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-secondary); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     /* Tabs */
     .nav-wrap { padding: 8px 0; }
+    .tab-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; max-width: 560px; margin: 0 auto; }
+    .tab-btn { min-height: 44px; border-radius: 9999px; font-size: 12px; font-weight: 500; color: var(--ink-secondary); transition: all 0.2s ease; }
+    .tab-btn.active { background: var(--accent); color: var(--accent-fg); }
 
-    .tab-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      padding: 6px;
-      max-width: 440px;
-      margin: 0 auto;
-    }
+    /* Main */
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 14px 0; }
+    .quote-card { padding: 34px 22px; text-align: center; }
+    .pill-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 9999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 500; }
+    .quote-box { margin: 22px 0; transition: opacity 0.22s ease, transform 0.22s ease; }
+    .quote-box.is-changing { opacity: 0; transform: translateY(6px); }
+    .quote-text { margin: 0 0 14px; font-family: var(--font-serif); font-size: clamp(24px, 4.5vw, 36px); font-style: italic; font-weight: 500; line-height: 1.35; }
+    .quote-author { font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent); font-weight: 600; }
+    .actions-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
-    .tab-btn {
-      min-height: 44px;
-      border-radius: 9999px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      transition: all 0.2s ease;
-    }
+    /* Gallery & Timeline */
+    .gallery-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 600px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    .gallery-item { padding: 12px; text-align: left; }
+    .gallery-thumb { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; margin-bottom: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--accent); }
+    .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .timeline-box { margin-top: 18px; padding: 24px; }
+    .timeline-list { border-left: 2px solid var(--accent-soft); padding-left: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .timeline-item { position: relative; }
+    .timeline-dot { position: absolute; left: -27px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
 
-    .tab-btn.active {
-      background: var(--rose-accent);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(159, 74, 84, 0.25);
-    }
+    /* Dreams */
+    .dreams-card { padding: 26px 22px; }
+    .dreams-list { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-direction: column; gap: 10px; }
+    .dream-btn { width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 16px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 14px; }
+    .dream-check { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .dream-check.done { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .dream-form { display: flex; gap: 8px; margin-top: 12px; }
+    .dream-input { flex: 1; min-height: 44px; padding: 0 16px; border-radius: 9999px; color: var(--ink-primary); font-size: 13px; }
 
-    /* Main Content */
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 16px 0;
-    }
-
-    .quote-card {
-      padding: 36px 24px;
-      text-align: center;
-    }
-
-    .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 9999px;
-      background: rgba(159, 74, 84, 0.1);
-      color: var(--rose-accent);
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .quote-box {
-      margin: 24px 0;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .quote-box.is-changing {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
-    .quote-text {
-      margin: 0 0 14px;
-      font-family: var(--font-serif);
-      font-size: clamp(24px, 4.5vw, 36px);
-      font-style: italic;
-      font-weight: 500;
-      line-height: 1.35;
-    }
-
-    .quote-author {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--rose-accent);
-      font-weight: 600;
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    /* Gallery */
-    .gallery-header {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .gallery-header h2 {
-      margin: 0 0 4px;
-      font-family: var(--font-serif);
-      font-size: 28px;
-    }
-
-    .gallery-header p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--ink-secondary);
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 600px) {
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .gallery-item {
-      padding: 12px;
-      text-align: left;
-      transition: transform 0.2s ease;
-    }
-
-    .gallery-item:hover { transform: translateY(-2px); }
-
-    .gallery-thumb {
-      aspect-ratio: 4 / 3;
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: rgba(159, 74, 84, 0.75);
-      background: linear-gradient(135deg, #F4E6E4, #E6C7C8);
-    }
-
-    .gallery-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gallery-title {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 19px;
-      font-weight: 600;
-    }
-
-    .gallery-date {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--rose-accent);
-      font-weight: 500;
-    }
-
-    /* Letter */
-    .letter-card { padding: 30px 26px; }
-
-    .letter-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(159, 74, 84, 0.15);
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-    }
-
-    .letter-head h2 {
-      margin: 4px 0 0;
-      font-family: var(--font-serif);
-      font-size: 28px;
-    }
-
-    .letter-body p {
-      margin: 0 0 14px;
-      font-size: 15px;
-      line-height: 1.7;
-      color: rgba(28, 25, 23, 0.9);
-    }
-
-    .letter-foot {
-      border-top: 1px solid rgba(159, 74, 84, 0.15);
-      padding-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .signature {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-style: italic;
-      font-weight: 600;
-      color: var(--rose-accent);
-    }
+    /* Letter & Capsules */
+    .letter-card { padding: 26px 22px; margin-bottom: 14px; }
+    .letter-body p { margin: 0 0 12px; font-size: 15px; line-height: 1.68; }
+    .capsule-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    @media (min-width: 600px) { .capsule-grid { grid-template-columns: repeat(2, 1fr); } }
+    .capsule-card { border-radius: 16px; padding: 16px; }
 
     /* Footer Counter */
-    footer.site-footer {
-      padding-top: 8px;
-      padding-bottom: 24px;
-    }
-
-    .counter-card {
-      padding: 18px 16px;
-      text-align: center;
-    }
-
-    .counter-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      max-width: 580px;
-      margin: 12px auto 0;
-    }
-
-    @media (min-width: 600px) {
-      .counter-grid { grid-template-columns: repeat(6, 1fr); }
-    }
-
-    .counter-cell {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(159, 74, 84, 0.12);
-      border-radius: 14px;
-      padding: 10px 4px;
-    }
-
-    .counter-val {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-
-    .counter-val.accent { color: var(--rose-accent); }
-
-    .counter-lbl {
-      margin-top: 4px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-secondary);
-    }
+    footer.site-footer { padding-top: 8px; padding-bottom: 24px; }
+    .counter-card { padding: 18px 16px; text-align: center; }
+    .counter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 580px; margin: 12px auto 0; }
+    @media (min-width: 600px) { .counter-grid { grid-template-columns: repeat(6, 1fr); } }
+    .counter-cell { border-radius: 14px; padding: 10px 4px; }
+    .counter-val { font-family: var(--font-serif); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+    .counter-val.accent { color: var(--accent); }
+    .counter-lbl { margin-top: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-secondary); }
 
     /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .lightbox-card { max-width: 440px; width: 100%; padding: 16px; border-radius: 24px; position: relative; }
+    .close-btn { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 
-    .lightbox-card {
-      max-width: 440px;
-      width: 100%;
-      padding: 16px;
-      background: var(--bg-cream);
-      border-radius: 24px;
-      position: relative;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    }
-
-    /* Floating Petals */
-    .petal {
-      position: fixed;
-      top: -10%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.4;
-      animation: floatDown linear infinite;
-    }
-
+    .petal { position: fixed; top: -10%; pointer-events: none; z-index: 0; opacity: 0.4; animation: floatDown linear infinite; }
     @keyframes floatDown {
       0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
       15% { opacity: 0.4; }
       85% { opacity: 0.3; }
       100% { transform: translateY(110vh) translateX(30px) rotate(240deg); opacity: 0; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       .petal { animation: none !important; }
       .quote-box, .intro-overlay { transition: none !important; }
@@ -546,9 +187,7 @@
       <p class="intro-desc">Oğuzhan Güler'den her dokunuşta yenilenen küçük bir sevgi notu.</p>
       <button id="open-gift-btn" type="button" class="btn-primary" style="width:100%;">
         <span>Mühürü Aç</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-        </svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </button>
     </div>
   </div>
@@ -557,9 +196,7 @@
   <header class="container site-header">
     <div class="brand">
       <span class="brand-icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
       </span>
       <div>
         <p class="brand-name">Oğuzhan &amp; Yasemin</p>
@@ -567,19 +204,30 @@
       </div>
     </div>
 
-    <button id="music-btn" type="button" class="glass-pill btn-secondary" aria-pressed="false">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9F4A54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
-      </svg>
-      <span id="music-label">Müzik Aç</span>
-    </button>
+    <div class="header-actions">
+      <button id="theme-btn" type="button" class="glass-pill btn-secondary" style="width:44px;padding:0;" aria-label="Gece veya gündüz temasını değiştir">
+        <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <button id="music-btn" type="button" class="glass-pill btn-secondary" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span id="music-label">Müzik Aç</span>
+      </button>
+    </div>
   </header>
 
-  <!-- Sekme Menüsü -->
+  <div id="anniversary-banner" class="container hidden" style="padding-top:4px;">
+    <div class="glass-card" style="padding:10px 16px;text-align:center;font-size:12px;font-weight:600;color:var(--accent);">
+      <span id="anniversary-text">Özel Günümüz Kutlu Olsun!</span>
+    </div>
+  </div>
+
+  <!-- Sekmeler -->
   <nav class="container nav-wrap" aria-label="Sayfa bölümleri">
     <div class="glass-pill tab-bar">
-      <button type="button" data-tab="quote" class="tab-btn active">Günün Sözü</button>
-      <button type="button" data-tab="gallery" class="tab-btn">Anılarımız</button>
+      <button type="button" data-tab="quote" class="tab-btn active">Sözler</button>
+      <button type="button" data-tab="gallery" class="tab-btn">Anılar</button>
+      <button type="button" data-tab="dreams" class="tab-btn">Hayaller</button>
       <button type="button" data-tab="letter" class="tab-btn">Mektup</button>
     </div>
   </nav>
@@ -593,44 +241,64 @@
         <footer id="quote-author" class="quote-author"></footer>
       </blockquote>
       <div class="actions-row">
-        <button id="new-quote-btn" type="button" class="btn-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
-          </svg>
-          <span>Başka Bir Söz</span>
-        </button>
+        <button id="new-quote-btn" type="button" class="btn-primary">Başka Bir Söz</button>
         <button id="fav-btn" type="button" class="glass-pill btn-secondary" aria-pressed="false">
-          <svg id="fav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9F4A54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-          </svg>
+          <svg id="fav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           <span id="fav-label">Sevdim</span>
         </button>
+        <button id="download-btn" type="button" class="glass-pill btn-secondary">Kart İndir</button>
       </div>
     </section>
 
     <section id="view-gallery" class="hidden">
-      <div class="gallery-header">
-        <h2>Birlikte Anılarımız</h2>
-        <p>Fotoğraflara dokunarak büyütebilirsiniz</p>
-      </div>
       <div id="gallery-grid" class="gallery-grid"></div>
+      <div class="glass-card timeline-box">
+        <h3 style="margin:0 0 16px;font-family:var(--font-serif);font-size:24px;">Hikâyemiz — Zaman Çizelgesi</h3>
+        <div id="timeline-list" class="timeline-list"></div>
+      </div>
     </section>
 
-    <section id="view-letter" class="glass-card letter-card hidden">
-      <div class="letter-head">
+    <section id="view-dreams" class="glass-card dreams-card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
         <div>
-          <p class="eyebrow">Sevgili Yasemin'e</p>
-          <h2>Seninle Başlayan Her Gün</h2>
+          <p class="eyebrow">Birlikte Yapacaklarımız</p>
+          <h2 style="margin:4px 0 0;font-family:var(--font-serif);font-size:28px;">Hayal Listemiz</h2>
         </div>
+        <span id="dreams-progress" class="pill-tag">0 / 0</span>
       </div>
-      <div class="letter-body">
-        <p>Canım Yasemin, bu küçük NFC etiketini telefonuna her yaklaştırdığında yüzünde ufacık da olsa bir tebessüm oluşsun istedim.</p>
-        <p>Hayatıma girdiğin günden beri sıradan günler bile anlam kazandı. Seninle gülmek, susmak ve aynı hayallere bakmak bana verilmiş en güzel armağan.</p>
-        <p>Buradaki sözler her açılışta değişecek ama aşağıdaki sayacın anlattığı şey hiç değişmeyecek: seninle geçen her saniye benim için çok kıymetli.</p>
+      <ul id="dreams-list" class="dreams-list"></ul>
+      <form id="dream-form" class="dream-form">
+        <input id="dream-input" class="dream-input cell-bg" type="text" placeholder="Yeni bir hayal ekle..." />
+        <button type="submit" class="btn-primary">Ekle</button>
+      </form>
+    </section>
+
+    <section id="view-letter" class="hidden">
+      <article class="glass-card letter-card">
+        <p class="eyebrow">Sevgili Yasemin'e</p>
+        <h2 style="margin:4px 0 14px;font-family:var(--font-serif);font-size:28px;">Seninle Başlayan Her Gün</h2>
+        <div class="letter-body">
+          <p>Canım Yasemin, bu küçük NFC etiketini telefonuna her yaklaştırdığında yüzünde ufacık da olsa bir tebessüm oluşsun istedim.</p>
+          <p>Hayatıma girdiğin günden beri sıradan günler bile anlam kazandı. Seninle gülmek ve aynı hayallere bakmak bana verilmiş en güzel armağan.</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--accent-soft);padding-top:12px;">
+          <span style="font-size:12px;color:var(--ink-secondary);">Seni çok seven,</span>
+          <span style="font-family:var(--font-serif);font-size:24px;font-style:italic;font-weight:600;color:var(--accent);">Oğuzhan Güler</span>
+        </div>
+      </article>
+
+      <div class="glass-card letter-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <p class="eyebrow">Bizim Melodimiz &amp; Sesli Not</p>
+          <p id="song-title" style="margin:4px 0 0;font-family:var(--font-serif);font-size:20px;font-weight:600;">Yasemin'e Piyano Notları</p>
+        </div>
+        <button id="card-music-btn" type="button" class="btn-primary">Dinle / Durdur</button>
       </div>
-      <div class="letter-foot">
-        <span style="font-size:12px;color:var(--ink-secondary);">Seni çok seven,</span>
-        <span class="signature">Oğuzhan Güler</span>
+
+      <div class="glass-card letter-card">
+        <p class="eyebrow">Zaman Kapsülü</p>
+        <h3 style="margin:4px 0 0;font-family:var(--font-serif);font-size:24px;">Tarihi Gelince Açılan Notlar</h3>
+        <div id="capsule-list" class="capsule-grid"></div>
       </div>
     </section>
   </main>
@@ -638,34 +306,24 @@
   <!-- En Altta Canlı Sayaç -->
   <footer class="container site-footer">
     <div class="glass-card counter-card">
-      <span class="pill-tag">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
-        </svg>
-        <span>Tanıştığımız Gün: <strong id="meeting-date-label">14 Şubat 2024</strong></span>
-      </span>
-
-      <div class="counter-grid" aria-label="Geçen süre sayacı">
-        <div class="counter-cell"><div id="cnt-y" class="counter-val">0</div><div class="counter-lbl">Yıl</div></div>
-        <div class="counter-cell"><div id="cnt-mo" class="counter-val">0</div><div class="counter-lbl">Ay</div></div>
-        <div class="counter-cell"><div id="cnt-d" class="counter-val">0</div><div class="counter-lbl">Gün</div></div>
-        <div class="counter-cell"><div id="cnt-h" class="counter-val accent">00</div><div class="counter-lbl">Saat</div></div>
-        <div class="counter-cell"><div id="cnt-mi" class="counter-val accent">00</div><div class="counter-lbl">Dakika</div></div>
-        <div class="counter-cell"><div id="cnt-s" class="counter-val accent">00</div><div class="counter-lbl">Saniye</div></div>
+      <span class="pill-tag">Tanıştığımız Gün: <strong id="meeting-date-label">14 Şubat 2024</strong></span>
+      <div class="counter-grid">
+        <div class="counter-cell cell-bg"><div id="cnt-y" class="counter-val">0</div><div class="counter-lbl">Yıl</div></div>
+        <div class="counter-cell cell-bg"><div id="cnt-mo" class="counter-val">0</div><div class="counter-lbl">Ay</div></div>
+        <div class="counter-cell cell-bg"><div id="cnt-d" class="counter-val">0</div><div class="counter-lbl">Gün</div></div>
+        <div class="counter-cell cell-bg"><div id="cnt-h" class="counter-val accent">00</div><div class="counter-lbl">Saat</div></div>
+        <div class="counter-cell cell-bg"><div id="cnt-mi" class="counter-val accent">00</div><div class="counter-lbl">Dakika</div></div>
+        <div class="counter-cell cell-bg"><div id="cnt-s" class="counter-val accent">00</div><div class="counter-lbl">Saniye</div></div>
       </div>
     </div>
   </footer>
 
   <!-- Lightbox -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Anı önizleme">
-    <div class="lightbox-card">
-      <button id="close-lightbox" type="button" class="close-btn" aria-label="Kapat">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-        </svg>
-      </button>
-      <div id="lightbox-media" class="gallery-thumb" style="margin-bottom:12px;"></div>
-      <p id="lightbox-title" class="gallery-title"></p>
+    <div class="glass-card lightbox-card">
+      <button id="close-lightbox" type="button" class="glass-pill close-btn" aria-label="Kapat">✕</button>
+      <div id="lightbox-media" class="gallery-thumb cell-bg"></div>
+      <p id="lightbox-title" style="margin:0;font-family:var(--font-serif);font-size:20px;font-weight:600;"></p>
       <p id="lightbox-caption" style="margin:4px 0 0;font-size:13px;color:var(--ink-secondary);"></p>
     </div>
   </div>
@@ -675,11 +333,28 @@
       meetingDateISO: "2024-02-14T00:00:00",
       meetingDateDisplay: "14 Şubat 2024",
       customAudioSrc: "",
+      songTitle: "Yasemin'e Piyano Notları",
       gallery: [
         { title: "İlk Buluşmamız", date: "14 Şubat 2024", caption: "Zamanın nasıl geçtiğini anlamadığımız o ilk gün.", imageUrl: "" },
         { title: "En Güzel Gülüşün", date: "İlkbahar 2024", caption: "Gözlerinin içindeki ışığı hiç unutmayacağım an.", imageUrl: "" },
         { title: "Birlikte Gün Batımı", date: "Yaz 2024", caption: "Gökyüzü kızarırken elini tuttuğum o akşam.", imageUrl: "" },
         { title: "Sonsuza Doğru", date: "Her An", caption: "Nice güzel anılar biriktireceğimiz yarınlara...", imageUrl: "" }
+      ],
+      timeline: [
+        { date: "14 Şubat 2024", title: "İlk Merhaba", desc: "Her şeyin başladığı, kalbimin ritminin değiştiği o gün." },
+        { date: "Mart 2024", title: "İlk Uzun Yürüyüş", desc: "Saatlerce konuşup hiç sıkılmadığımız ilk akşam." },
+        { date: "Yaz 2024", title: "Birlikte İlk Tatil", desc: "Güneşin ve gülüşünün en çok yakıştığı günler." },
+        { date: "Bugün & Yarın", title: "Sonsuzluk", desc: "Her yeni günde biraz daha büyüyen hikâyemiz." }
+      ],
+      defaultDreams: [
+        { text: "Gün batımında sahil kenarında uzun bir piknik", done: true },
+        { text: "Birlikte yıldızların altında kamp yapmak", done: false },
+        { text: "İkimizin seçeceği yeni bir şehri keşfetmek", done: false },
+        { text: "En sevdiğimiz fotoğraflardan basılı bir albüm hazırlamak", done: false }
+      ],
+      timeCapsules: [
+        { title: "İlk Açılan Not", unlockDate: "2024-02-14", message: "İyi ki hayatıma girdin Yasemin. Bu sadece başlangıçtı." },
+        { title: "Gelecek Yıldönümümüz", unlockDate: "2027-02-14", message: "Bir yılı daha sevgiyle geride bıraktık. Nice güzel yıllarımıza!" }
       ],
       quotes: [
         { text: "Seninle her şey mümkün, sensiz her şey eksik.", author: "Oğuzhan'dan Yasemin'e", category: "Sevgi Notu" },
@@ -694,9 +369,34 @@
       ]
     };
 
+    function triggerHeartbeat() { if ("vibrate" in navigator) navigator.vibrate([45, 70, 45]); }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("oy_single_theme", theme);
+      document.getElementById("icon-moon").classList.toggle("hidden", theme === "dark");
+      document.getElementById("icon-sun").classList.toggle("hidden", theme !== "dark");
+    }
+    const savedTheme = localStorage.getItem("oy_single_theme");
+    const hNow = new Date().getHours();
+    applyTheme(savedTheme || (hNow >= 19 || hNow < 6 ? "dark" : "light"));
+    document.getElementById("theme-btn").addEventListener("click", () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    (function checkAnniversary() {
+      const start = new Date(CONFIG.meetingDateISO), now = new Date();
+      if (now.getDate() === start.getDate()) {
+        const m = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+        if (m > 0) {
+          document.getElementById("anniversary-text").textContent = m % 12 === 0 ? `Mutlu ${m / 12}. Yıl Dönümümüz!` : `Bugün Birlikte ${m}. Ayımız Kutlu Olsun!`;
+          document.getElementById("anniversary-banner").classList.remove("hidden");
+        }
+      }
+    })();
+
     let qIdx = -1;
     const liked = new Set(JSON.parse(localStorage.getItem("oy_single_liked") || "[]"));
-
     function showQuote(animate = true) {
       let next = Math.floor(Math.random() * CONFIG.quotes.length);
       if (CONFIG.quotes.length > 1 && next === qIdx) next = (next + 1) % CONFIG.quotes.length;
@@ -707,111 +407,128 @@
         document.getElementById("quote-text").textContent = `"${q.text}"`;
         document.getElementById("quote-author").textContent = `— ${q.author}`;
         document.getElementById("quote-category").textContent = q.category;
-        const isFav = liked.has(qIdx);
-        document.getElementById("fav-btn").setAttribute("aria-pressed", String(isFav));
-        document.getElementById("fav-svg").setAttribute("fill", isFav ? "currentColor" : "none");
-        document.getElementById("fav-label").textContent = isFav ? "Favorimde" : "Sevdim";
+        const fav = liked.has(qIdx);
+        document.getElementById("fav-btn").setAttribute("aria-pressed", String(fav));
+        document.getElementById("fav-svg").setAttribute("fill", fav ? "currentColor" : "none");
+        document.getElementById("fav-label").textContent = fav ? "Favorimde" : "Sevdim";
       };
-      if (animate) {
-        box.classList.add("is-changing");
-        setTimeout(() => { update(); box.classList.remove("is-changing"); }, 200);
-      } else {
-        update();
-      }
+      if (animate) { box.classList.add("is-changing"); setTimeout(() => { update(); box.classList.remove("is-changing"); }, 200); }
+      else update();
     }
-
     document.getElementById("new-quote-btn").addEventListener("click", () => showQuote(true));
     document.getElementById("fav-btn").addEventListener("click", () => {
+      triggerHeartbeat();
       if (liked.has(qIdx)) liked.delete(qIdx); else liked.add(qIdx);
       localStorage.setItem("oy_single_liked", JSON.stringify([...liked]));
-      const isFav = liked.has(qIdx);
-      document.getElementById("fav-btn").setAttribute("aria-pressed", String(isFav));
-      document.getElementById("fav-svg").setAttribute("fill", isFav ? "currentColor" : "none");
-      document.getElementById("fav-label").textContent = isFav ? "Favorimde" : "Sevdim";
+      const fav = liked.has(qIdx);
+      document.getElementById("fav-btn").setAttribute("aria-pressed", String(fav));
+      document.getElementById("fav-svg").setAttribute("fill", fav ? "currentColor" : "none");
+      document.getElementById("fav-label").textContent = fav ? "Favorimde" : "Sevdim";
     });
-
-    // Sekmeler
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const views = {
-      quote: document.getElementById("view-quote"),
-      gallery: document.getElementById("view-gallery"),
-      letter: document.getElementById("view-letter")
-    };
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const t = btn.dataset.tab;
-        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
-        Object.entries(views).forEach(([k, el]) => el.classList.toggle("hidden", k !== t));
+    document.getElementById("download-btn").addEventListener("click", () => {
+      const q = CONFIG.quotes[qIdx];
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080; canvas.height = 1350;
+      const c = canvas.getContext("2d");
+      const g = c.createLinearGradient(0, 0, 1080, 1350);
+      g.addColorStop(0, "#FAF6F4"); g.addColorStop(1, "#F4E6E4");
+      c.fillStyle = g; c.fillRect(0, 0, 1080, 1350);
+      c.strokeStyle = "rgba(159, 74, 84, 0.28)"; c.lineWidth = 4; c.strokeRect(60, 60, 960, 1230);
+      c.fillStyle = "#9F4A54"; c.font = "500 28px Georgia, serif"; c.textAlign = "center";
+      c.fillText("OĞUZHAN & YASEMİN", 540, 180);
+      c.fillStyle = "#1C1917"; c.font = "italic 54px Georgia, serif";
+      let line = "", y = 520;
+      `"${q.text}"`.split(" ").forEach((w) => {
+        if (c.measureText(line + w + " ").width > 820) { c.fillText(line.trim(), 540, y); line = w + " "; y += 74; }
+        else line += w + " ";
       });
+      c.fillText(line.trim(), 540, y);
+      c.fillStyle = "#9F4A54"; c.font = "600 30px sans-serif"; c.fillText(`— ${q.author}`, 540, y + 100);
+      c.fillStyle = "#574C4A"; c.font = "400 24px sans-serif"; c.fillText(`Tanıştığımız Gün: ${CONFIG.meetingDateDisplay}`, 540, 1200);
+      const a = document.createElement("a"); a.download = "oguzhan-yasemin-soz.png"; a.href = canvas.toDataURL("image/png"); a.click();
     });
 
-    // Galeri
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const views = { quote: document.getElementById("view-quote"), gallery: document.getElementById("view-gallery"), dreams: document.getElementById("view-dreams"), letter: document.getElementById("view-letter") };
+    tabBtns.forEach((btn) => btn.addEventListener("click", () => {
+      const t = btn.dataset.tab;
+      tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
+      Object.entries(views).forEach(([k, el]) => el.classList.toggle("hidden", k !== t));
+    }));
+
     const grid = document.getElementById("gallery-grid");
     CONFIG.gallery.forEach((item) => {
       const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "glass-card gallery-item";
-      btn.innerHTML = `
-        <div class="gallery-thumb">
-          ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title}" loading="lazy" />` : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span style="font-size:11px;font-weight:500;">Anı Fotoğrafı Alanı</span>`}
-        </div>
-        <p class="gallery-title">${item.title}</p>
-        <p class="gallery-date">${item.date}</p>
-      `;
+      btn.type = "button"; btn.className = "glass-card gallery-item";
+      btn.innerHTML = `<div class="gallery-thumb cell-bg">${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title}" loading="lazy" />` : `<span style="font-size:11px;font-weight:500;">Anı Fotoğrafı Alanı</span>`}</div><p style="margin:0;font-family:var(--font-serif);font-size:19px;font-weight:600;">${item.title}</p><p style="margin:2px 0 0;font-size:12px;color:var(--accent);font-weight:500;">${item.date}</p>`;
       btn.addEventListener("click", () => {
-        document.getElementById("lightbox-media").innerHTML = item.imageUrl
-          ? `<img src="${item.imageUrl}" alt="${item.title}" />`
-          : `<svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        document.getElementById("lightbox-media").innerHTML = item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title}" />` : `<svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
         document.getElementById("lightbox-title").textContent = `${item.title} · ${item.date}`;
         document.getElementById("lightbox-caption").textContent = item.caption;
         document.getElementById("lightbox").classList.remove("hidden");
       });
       grid.appendChild(btn);
     });
-    document.getElementById("close-lightbox").addEventListener("click", () => {
-      document.getElementById("lightbox").classList.add("hidden");
+    document.getElementById("close-lightbox").addEventListener("click", () => document.getElementById("lightbox").classList.add("hidden"));
+
+    const tl = document.getElementById("timeline-list");
+    CONFIG.timeline.forEach((s) => {
+      const d = document.createElement("div"); d.className = "timeline-item";
+      d.innerHTML = `<span class="timeline-dot"></span><p style="margin:0;font-size:12px;color:var(--accent);font-weight:600;">${s.date}</p><p style="margin:2px 0;font-family:var(--font-serif);font-size:19px;font-weight:600;">${s.title}</p><p style="margin:0;font-size:12px;color:var(--ink-secondary);">${s.desc}</p>`;
+      tl.appendChild(d);
     });
 
-    // Sayaç
+    let dreams = JSON.parse(localStorage.getItem("oy_single_dreams") || "null") || CONFIG.defaultDreams;
+    function renderDreams() {
+      const list = document.getElementById("dreams-list"); list.innerHTML = "";
+      let done = 0;
+      dreams.forEach((d, idx) => {
+        if (d.done) done++;
+        const li = document.createElement("li");
+        li.innerHTML = `<button type="button" class="dream-btn cell-bg"><span class="dream-check ${d.done ? "done" : ""}">${d.done ? "✓" : ""}</span><span style="${d.done ? "text-decoration:line-through;opacity:.6;" : ""}">${d.text}</span></button>`;
+        li.querySelector("button").addEventListener("click", () => { dreams[idx].done = !dreams[idx].done; localStorage.setItem("oy_single_dreams", JSON.stringify(dreams)); renderDreams(); });
+        list.appendChild(li);
+      });
+      document.getElementById("dreams-progress").textContent = `${done} / ${dreams.length}`;
+    }
+    document.getElementById("dream-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("dream-input");
+      if (!inp.value.trim()) return;
+      dreams.push({ text: inp.value.trim(), done: false });
+      localStorage.setItem("oy_single_dreams", JSON.stringify(dreams));
+      inp.value = ""; renderDreams();
+    });
+
+    const capList = document.getElementById("capsule-list");
+    const now = new Date();
+    CONFIG.timeCapsules.forEach((cap) => {
+      const unlocked = now >= new Date(cap.unlockDate);
+      const div = document.createElement("div"); div.className = "capsule-card cell-bg";
+      div.innerHTML = unlocked
+        ? `<p class="eyebrow">Açıldı · ${cap.unlockDate}</p><p style="margin:6px 0;font-family:var(--font-serif);font-size:19px;font-weight:600;">${cap.title}</p><p style="margin:0;font-size:13px;line-height:1.5;">${cap.message}</p>`
+        : `<p class="eyebrow">Kilitli · ${cap.unlockDate}</p><p style="margin:6px 0;font-family:var(--font-serif);font-size:19px;font-weight:600;">${cap.title}</p><p style="margin:0;font-size:12px;color:var(--ink-secondary);">Tarihi geldiğinde otomatik açılacak.</p>`;
+      capList.appendChild(div);
+    });
+
     function tick() {
-      const start = new Date(CONFIG.meetingDateISO);
-      const now = new Date();
-      if (now < start) return;
-      let y = now.getFullYear() - start.getFullYear();
-      let mo = now.getMonth() - start.getMonth();
-      let d = now.getDate() - start.getDate();
-      let h = now.getHours() - start.getHours();
-      let mi = now.getMinutes() - start.getMinutes();
-      let s = now.getSeconds() - start.getSeconds();
-      if (s < 0) { s += 60; mi--; }
-      if (mi < 0) { mi += 60; h--; }
-      if (h < 0) { h += 24; d--; }
-      if (d < 0) { d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); mo--; }
-      if (mo < 0) { mo += 12; y--; }
-      document.getElementById("cnt-y").textContent = y;
-      document.getElementById("cnt-mo").textContent = mo;
-      document.getElementById("cnt-d").textContent = d;
-      document.getElementById("cnt-h").textContent = String(h).padStart(2, "0");
-      document.getElementById("cnt-mi").textContent = String(mi).padStart(2, "0");
-      document.getElementById("cnt-s").textContent = String(s).padStart(2, "0");
+      const start = new Date(CONFIG.meetingDateISO), n = new Date();
+      if (n < start) return;
+      let y = n.getFullYear() - start.getFullYear(), mo = n.getMonth() - start.getMonth(), d = n.getDate() - start.getDate(), h = n.getHours() - start.getHours(), mi = n.getMinutes() - start.getMinutes(), s = n.getSeconds() - start.getSeconds();
+      if (s < 0) { s += 60; mi--; } if (mi < 0) { mi += 60; h--; } if (h < 0) { h += 24; d--; }
+      if (d < 0) { d += new Date(n.getFullYear(), n.getMonth(), 0).getDate(); mo--; } if (mo < 0) { mo += 12; y--; }
+      document.getElementById("cnt-y").textContent = y; document.getElementById("cnt-mo").textContent = mo; document.getElementById("cnt-d").textContent = d;
+      document.getElementById("cnt-h").textContent = String(h).padStart(2, "0"); document.getElementById("cnt-mi").textContent = String(mi).padStart(2, "0"); document.getElementById("cnt-s").textContent = String(s).padStart(2, "0");
     }
 
-    // Müzik
     let playing = false, ctx = null, timer = null, step = 0, audioEl = null;
     const notes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66];
     function playNote() {
       if (!ctx || !playing) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(notes[step++ % notes.length], ctx.currentTime);
-      gain.gain.setValueAtTime(0.001, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.04, ctx.currentTime + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.3);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 1.35);
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.setValueAtTime(notes[step++ % notes.length], ctx.currentTime);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.04, ctx.currentTime + 0.08); gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.3);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 1.35);
     }
     function toggleMusic(force = null) {
       const target = force !== null ? force : !playing;
@@ -825,38 +542,32 @@
       } else if (playing) {
         if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
         if (ctx.state === "suspended") ctx.resume();
-        playNote();
-        timer = setInterval(playNote, 900);
-      } else {
-        clearInterval(timer);
-      }
+        playNote(); timer = setInterval(playNote, 900);
+      } else clearInterval(timer);
     }
     document.getElementById("music-btn").addEventListener("click", () => toggleMusic());
+    document.getElementById("card-music-btn").addEventListener("click", () => toggleMusic());
 
-    // Açılış & Yapraklar
     document.getElementById("open-gift-btn").addEventListener("click", () => {
+      triggerHeartbeat();
       const ov = document.getElementById("intro-overlay");
-      ov.classList.add("is-closing");
-      setTimeout(() => ov.remove(), 460);
+      ov.classList.add("is-closing"); setTimeout(() => ov.remove(), 460);
       toggleMusic(true);
     });
+
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const layer = document.getElementById("petals-layer");
       for (let i = 0; i < 8; i++) {
-        const p = document.createElement("div");
-        p.className = "petal";
-        p.style.left = `${Math.random() * 100}%`;
-        p.style.animationDuration = `${12 + Math.random() * 10}s`;
-        p.style.animationDelay = `${Math.random() * 8}s`;
-        p.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="#D49B9E"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        const p = document.createElement("div"); p.className = "petal";
+        p.style.left = `${Math.random() * 100}%`; p.style.animationDuration = `${12 + Math.random() * 10}s`; p.style.animationDelay = `${Math.random() * 8}s`;
+        p.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="var(--petal-color)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
         layer.appendChild(p);
       }
     }
 
     document.getElementById("meeting-date-label").textContent = CONFIG.meetingDateDisplay;
-    showQuote(false);
-    tick();
-    setInterval(tick, 1000);
+    document.getElementById("song-title").textContent = CONFIG.songTitle;
+    showQuote(false); renderDreams(); tick(); setInterval(tick, 1000);
   </script>
 </body>
 </html>

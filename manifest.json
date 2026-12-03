@@ -1,0 +1,17 @@
+{
+  "name": "Oğuzhan & Yasemin — Sana Özel",
+  "short_name": "Oğuzhan & Yasemin",
+  "description": "Oğuzhan Güler'den Yasemin Geyin'e NFC ile açılan aşk temalı hediye sitesi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6F4",
+  "theme_color": "#9F4A54",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
