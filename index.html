@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6F4" />
+  <title>Oğuzhan &amp; Yasemin — Sana Özel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-cream: #FAF6F4;
+      --bg-blush: #F4E6E4;
+      --ink-primary: #1C1917;
+      --ink-secondary: #574C4A;
+      --rose-accent: #9F4A54;
+      --rose-soft: #D49B9E;
+      --gold-accent: #A16207;
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 20px 50px -15px rgba(159, 74, 84, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-primary);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(212, 155, 158, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(244, 230, 228, 0.85) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(161, 98, 7, 0.08) 0%, transparent 55%);
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(159, 74, 84, 0.14);
+    }
+
+    /* Ambient floating petals */
+    .petal {
+      position: fixed;
+      top: -10%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: floatDown linear infinite;
+    }
+
+    @keyframes floatDown {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(110vh) translateX(35px) rotate(260deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-reveal {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .quote-transition {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .quote-transition.is-changing {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Accessible focus ring */
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--rose-accent);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .petal,
+      .animate-reveal {
+        animation: none !important;
+      }
+      .quote-transition {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative flex flex-col justify-between min-h-dvh">
+
+  <!-- Ambient Petals Container -->
+  <div id="petals-layer" aria-hidden="true"></div>
+
+  <!-- NFC Envelope / Seal Intro Overlay -->
+  <div id="intro-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-[#FAF6F4]/95 backdrop-blur-xl transition-opacity duration-500">
+    <div class="glass-card max-w-sm w-full rounded-3xl p-8 text-center space-y-6 animate-reveal">
+      <div class="mx-auto w-16 h-16 rounded-full bg-[#9F4A54]/10 flex items-center justify-center text-[#9F4A54]">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs uppercase tracking-[0.22em] text-[#9F4A54] font-medium">NFC ile Sana Özel</p>
+        <h1 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#1C1917]">Yasemin Geyin</h1>
+        <p class="text-sm text-[#574C4A] leading-relaxed">
+          Oğuzhan Güler'den her dokunuşta yenilenen küçük bir sevgi notu.
+        </p>
+      </div>
+      <button
+        id="open-gift-btn"
+        type="button"
+        class="cursor-pointer w-full min-h-[48px] px-6 py-3 rounded-full bg-[#9F4A54] hover:bg-[#883B44] text-white text-sm font-medium tracking-wide shadow-lg shadow-[#9F4A54]/25 transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2"
+      >
+        <span>Mühürü Aç</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Header & Music Toggle -->
+  <header class="relative z-10 w-full max-w-3xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <span class="w-8 h-8 rounded-full bg-[#9F4A54]/10 text-[#9F4A54] flex items-center justify-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </span>
+      <div>
+        <p class="font-editorial text-lg font-semibold leading-none text-[#1C1917]">Oğuzhan &amp; Yasemin</p>
+        <p class="text-[11px] tracking-wider uppercase text-[#574C4A] mt-0.5">Sonsuzluk Notları</p>
+      </div>
+    </div>
+
+    <button
+      id="music-toggle-btn"
+      type="button"
+      aria-label="Arka plan müziğini aç veya kapat"
+      aria-pressed="false"
+      class="cursor-pointer glass-pill min-h-[44px] px-3.5 py-2 rounded-full flex items-center gap-2 text-xs font-medium text-[#1C1917] hover:bg-white transition-all duration-200"
+    >
+      <span id="music-icon-off">
+        <svg class="w-4 h-4 text-[#9F4A54]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+      </span>
+      <span id="music-icon-on" class="hidden">
+        <svg class="w-4 h-4 text-[#9F4A54] animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>
+        </svg>
+      </span>
+      <span id="music-label">Müzik Aç</span>
+    </button>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav aria-label="Sayfa bölümleri" class="relative z-10 w-full max-w-3xl mx-auto px-4 py-2">
+    <div class="glass-pill p-1.5 rounded-full grid grid-cols-3 gap-1 max-w-md mx-auto">
+      <button
+        type="button"
+        data-tab="quote"
+        class="tab-btn cursor-pointer min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-[#9F4A54] text-white shadow-sm"
+      >
+        Günün Sözü
+      </button>
+      <button
+        type="button"
+        data-tab="gallery"
+        class="tab-btn cursor-pointer min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-all duration-200 text-[#574C4A] hover:text-[#1C1917]"
+      >
+        Anılarımız
+      </button>
+      <button
+        type="button"
+        data-tab="letter"
+        class="tab-btn cursor-pointer min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-all duration-200 text-[#574C4A] hover:text-[#1C1917]"
+      >
+        Mektup
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 py-4 flex flex-col justify-center">
+
+    <!-- TAB 1: QUOTE VIEW -->
+    <section id="view-quote" class="tab-view animate-reveal">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 text-center space-y-6 relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9F4A54]/10 text-[#9F4A54] text-xs font-medium tracking-wide">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+          </svg>
+          <span id="quote-category">Şiir Dizesi</span>
+        </div>
+
+        <blockquote id="quote-container" class="quote-transition space-y-4 py-2">
+          <p id="quote-text" class="font-editorial text-2xl sm:text-4xl leading-snug sm:leading-snug font-medium text-[#1C1917] italic">
+            "Yükleniyor..."
+          </p>
+          <footer id="quote-author" class="text-xs sm:text-sm tracking-[0.16em] uppercase text-[#9F4A54] font-medium">
+            —
+          </footer>
+        </blockquote>
+
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="new-quote-btn"
+            type="button"
+            class="cursor-pointer min-h-[44px] px-5 py-2.5 rounded-full bg-[#9F4A54] hover:bg-[#883B44] text-white text-xs sm:text-sm font-medium shadow-md shadow-[#9F4A54]/20 transition-all duration-200 active:scale-[0.98] flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+            </svg>
+            <span>Başka Bir Söz</span>
+          </button>
+
+          <button
+            id="fav-quote-btn"
+            type="button"
+            aria-label="Bu sözü kalbe ekle"
+            aria-pressed="false"
+            class="cursor-pointer glass-pill min-h-[44px] min-w-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#1C1917] hover:bg-white transition-all duration-200 flex items-center gap-1.5"
+          >
+            <svg id="fav-heart-svg" class="w-4 h-4 text-[#9F4A54] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            <span id="fav-label">Sevdim</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GALLERY VIEW -->
+    <section id="view-gallery" class="tab-view hidden animate-reveal space-y-4">
+      <div class="text-center space-y-1">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1917]">Birlikte Anılarımız</h2>
+        <p class="text-xs sm:text-sm text-[#574C4A]">Fotoğraflarınıza dokunarak büyütebilirsiniz</p>
+      </div>
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: LOVE LETTER VIEW -->
+    <section id="view-letter" class="tab-view hidden animate-reveal">
+      <article class="glass-card rounded-3xl p-6 sm:p-10 space-y-5">
+        <div class="flex items-center justify-between border-b border-[#9F4A54]/15 pb-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-[#9F4A54] font-medium">Sevgili Yasemin'e</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-1">Seninle Başlayan Her Gün</h2>
+          </div>
+          <span class="w-10 h-10 rounded-full bg-[#9F4A54]/10 text-[#9F4A54] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="space-y-4 text-sm sm:text-base leading-relaxed text-[#1C1917]/90">
+          <p>
+            Canım Yasemin, bu küçük NFC etiketini telefonuna her yaklaştırdığında yüzünde ufacık da olsa bir tebessüm oluşsun istedim.
+          </p>
+          <p>
+            Hayatıma girdiğin günden beri sıradan günler bile anlam kazandı. Seninle gülmek, susmak, yürümek ve aynı hayallere bakmak bana verilmiş en güzel armağan.
+          </p>
+          <p>
+            Buradaki sözler her açılışta değişecek ama aşağıdaki sayacın anlattığı şey hiç değişmeyecek: seninle geçen her saniye benim için çok kıymetli.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-[#9F4A54]/15 flex items-center justify-between">
+          <span class="text-xs text-[#574C4A]">Seni çok seven,</span>
+          <span class="font-editorial text-2xl italic font-semibold text-[#9F4A54]">Oğuzhan Güler</span>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Bottom Live Elapsed Time Counter -->
+  <footer class="relative z-10 w-full max-w-3xl mx-auto px-4 pb-6 pt-2">
+    <div class="glass-card rounded-2xl p-4 sm:p-5 text-center space-y-3">
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-[#574C4A]">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9F4A54]/10 text-[#9F4A54] font-medium">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+          </svg>
+          <span>Tanıştığımız Gün: <strong id="meeting-date-label">14 Şubat 2024</strong></span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 max-w-xl mx-auto" aria-label="Tanıştığımız günden bu yana geçen süre">
+        <div class="rounded-xl bg-white/70 border border-[#9F4A54]/10 py-2 px-1">
+          <div id="cnt-years" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1917] tabular-nums leading-none">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-[#574C4A] mt-1">Yıl</div>
+        </div>
+        <div class="rounded-xl bg-white/70 border border-[#9F4A54]/10 py-2 px-1">
+          <div id="cnt-months" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1917] tabular-nums leading-none">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-[#574C4A] mt-1">Ay</div>
+        </div>
+        <div class="rounded-xl bg-white/70 border border-[#9F4A54]/10 py-2 px-1">
+          <div id="cnt-days" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1917] tabular-nums leading-none">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-[#574C4A] mt-1">Gün</div>
+        </div>
+        <div class="rounded-xl bg-white/70 border border-[#9F4A54]/10 py-2 px-1">
+          <div id="cnt-hours" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#9F4A54] tabular-nums leading-none">00</div>
+          <div class="text-[11px] uppercase tracking-wider text-[#574C4A] mt-1">Saat</div>
+        </div>
+        <div class="rounded-xl bg-white/70 border border-[#9F4A54]/10 py-2 px-1">
+          <div id="cnt-minutes" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#9F4A54] tabular-nums leading-none">00</div>
+          <div class="text-[11px] uppercase tracking-wider text-[#574C4A] mt-1">Dakika</div>
+        </div>
+        <div class="rounded-xl bg-white/70 border border-[#9F4A54]/10 py-2 px-1">
+          <div id="cnt-seconds" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#9F4A54] tabular-nums leading-none">00</div>
+          <div class="text-[11px] uppercase tracking-wider text-[#574C4A] mt-1">Saniye</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Anı önizleme">
+    <div class="glass-card bg-[#FAF6F4] max-w-md w-full rounded-3xl p-4 space-y-3 relative">
+      <button
+        id="close-lightbox-btn"
+        type="button"
+        aria-label="Kapat"
+        class="cursor-pointer absolute top-3 right-3 z-10 w-11 h-11 rounded-full bg-white/90 text-[#1C1917] flex items-center justify-center shadow hover:bg-white"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+      <div id="lightbox-media" class="rounded-2xl overflow-hidden aspect-[4/3] bg-[#F4E6E4] flex items-center justify-center"></div>
+      <div class="px-1 pb-1">
+        <p id="lightbox-title" class="font-editorial text-xl font-semibold text-[#1C1917]"></p>
+        <p id="lightbox-caption" class="text-xs text-[#574C4A] mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       KİŞİSELLEŞTİRME AYARLARI (Burayı kolayca düzenleyebilirsiniz)
+       ========================================================= */
+    const CONFIG = {
+      // Tanıştığınız tarih: "YYYY-MM-DDTHH:MM:SS" formatında yazın
+      meetingDateISO: "2024-02-14T00:00:00",
+      meetingDateDisplay: "14 Şubat 2024",
+
+      // İsterseniz kendi MP3 şarkı dosyanızın yolunu yazın (ör. "./sarkimiz.mp3").
+      // Boş ("") bırakılırsa dahili romantik piyano melodisi çalar.
+      customAudioSrc: "",
+
+      // Fotoğraf galerisi: "imageUrl" alanına kendi fotoğraf linkinizi/dosya yolunuzu ekleyebilirsiniz.
+      gallery: [
+        {
+          title: "İlk Buluşmamız",
+          date: "14 Şubat 2024",
+          caption: "Zamanın nasıl geçtiğini anlamadığımız o ilk gün.",
+          imageUrl: "",
+          gradient: "from-[#F4E6E4] to-[#E6C7C8]"
+        },
+        {
+          title: "En Güzel Gülüşün",
+          date: "İlkbahar 2024",
+          caption: "Gözlerinin içindeki ışığı hiç unutmayacağım an.",
+          imageUrl: "",
+          gradient: "from-[#EFE5DC] to-[#DFC5B8]"
+        },
+        {
+          title: "Birlikte Gün Batımı",
+          date: "Yaz 2024",
+          caption: "Gökyüzü kızarırken elini tuttuğum o akşam.",
+          imageUrl: "",
+          gradient: "from-[#F3DFD8] to-[#D9A7A4]"
+        },
+        {
+          title: "Sonsuza Doğru",
+          date: "Her An",
+          caption: "Nice güzel anılar biriktireceğimiz yarınlara...",
+          imageUrl: "",
+          gradient: "from-[#EAE4EA] to-[#D5C3CE]"
+        }
+      ],
+
+      // Her açılışta rastgele seçilecek şiir dizeleri ve sevgi cümleleri
+      quotes: [
+        { text: "Seninle her şey mümkün, sensiz her şey eksik.", author: "Oğuzhan'dan Yasemin'e", category: "Sevgi Notu" },
+        { text: "Bütün şiirler biraz da senin gözlerine benziyor.", author: "Cemal Süreya", category: "Şiir Dizesi" },
+        { text: "Sen bana bakınca dünya daha yavaş, daha güzel dönüyor.", author: "Oğuzhan'dan Yasemin'e", category: "Sevgi Notu" },
+        { text: "Bir tek seni sevdim, gerisi hep yağmur, hep rüzgâr.", author: "Özdemir Asaf", category: "Şiir Dizesi" },
+        { text: "Gülüşün, günümün en aydınlık saati.", author: "Oğuzhan'dan Yasemin'e", category: "Sevgi Notu" },
+        { text: "İkimiz birden sevinebiliriz, göğe bakalım.", author: "Turgut Uyar", category: "Şiir Dizesi" },
+        { text: "Yani öylesine ciddiye alacaksın ki yaşamayı, yetmişinde bile, mesela, zeytin dikeceksin...", author: "Nâzım Hikmet", category: "Şiir Dizesi" },
+        { text: "Adını her duyduğumda kalbimin ritmi biraz daha güzelleşiyor.", author: "Oğuzhan'dan Yasemin'e", category: "Sevgi Notu" },
+        { text: "Sesini duymak, uzun bir yoldan eve dönmek gibi.", author: "Oğuzhan'dan Yasemin'e", category: "Sevgi Notu" },
+        { text: "Seni düşünmek güzel şey, ümitli şey, dünyanın en güzel sesinden en güzel şarkıyı dinlemek gibi bir şey.", author: "Nâzım Hikmet", category: "Şiir Dizesi" },
+        { text: "Varlığın, hayatımın en zarif tesadüfü değil; en güzel gerçeği.", author: "Oğuzhan'dan Yasemin'e", category: "Sevgi Notu" },
+        { text: "Ben senin en çok sesini sevdim, buğulu çoğu zaman, taze bir ekmek gibi.", author: "Ümit Yaşar Oğuzcan", category: "Şiir Dizesi" },
+        { text: "Ellerin elimdeyken mevsim hep bahar.", author: "Oğuzhan'dan Yasemin'e", category: "Sevgi Notu" },
+        { text: "Ne zaman seni düşünsem, bir ceylan su içmeye iner.", author: "İlhan Berk", category: "Şiir Dizesi" },
+        { text: "Her NFC dokunuşunda hatırla: bugün de seni dünden daha çok seviyorum.", author: "Oğuzhan'dan Yasemin'e", category: "Sevgi Notu" }
+      ]
+    };
+
+    /* =========================================================
+       RASTGELE SÖZ MOTORU
+       ========================================================= */
+    let currentQuoteIdx = -1;
+    const likedIndices = new Set(JSON.parse(localStorage.getItem("oy_liked_quotes") || "[]"));
+
+    function pickRandomQuote() {
+      const total = CONFIG.quotes.length;
+      let nextIdx = Math.floor(Math.random() * total);
+      if (total > 1 && nextIdx === currentQuoteIdx) {
+        nextIdx = (nextIdx + 1) % total;
+      }
+      currentQuoteIdx = nextIdx;
+      return CONFIG.quotes[nextIdx];
+    }
+
+    function renderQuote(animate = true) {
+      const container = document.getElementById("quote-container");
+      const updateContent = () => {
+        const q = pickRandomQuote();
+        document.getElementById("quote-text").textContent = `"${q.text}"`;
+        document.getElementById("quote-author").textContent = `— ${q.author}`;
+        document.getElementById("quote-category").textContent = q.category;
+        updateFavButton();
+      };
+
+      if (animate) {
+        container.classList.add("is-changing");
+        setTimeout(() => {
+          updateContent();
+          container.classList.remove("is-changing");
+        }, 220);
+      } else {
+        updateContent();
+      }
+    }
+
+    function updateFavButton() {
+      const btn = document.getElementById("fav-quote-btn");
+      const svg = document.getElementById("fav-heart-svg");
+      const label = document.getElementById("fav-label");
+      const isLiked = likedIndices.has(currentQuoteIdx);
+      btn.setAttribute("aria-pressed", String(isLiked));
+      svg.setAttribute("fill", isLiked ? "currentColor" : "none");
+      label.textContent = isLiked ? "Favorimde" : "Sevdim";
+    }
+
+    document.getElementById("new-quote-btn").addEventListener("click", () => renderQuote(true));
+    document.getElementById("fav-quote-btn").addEventListener("click", () => {
+      if (likedIndices.has(currentQuoteIdx)) {
+        likedIndices.delete(currentQuoteIdx);
+      } else {
+        likedIndices.add(currentQuoteIdx);
+      }
+      localStorage.setItem("oy_liked_quotes", JSON.stringify([...likedIndices]));
+      updateFavButton();
+    });
+
+    /* =========================================================
+       SEKMELER (ÇOK SAYFALI DENEYİM)
+       ========================================================= */
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabViews = {
+      quote: document.getElementById("view-quote"),
+      gallery: document.getElementById("view-gallery"),
+      letter: document.getElementById("view-letter")
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach((b) => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? "tab-btn cursor-pointer min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-[#9F4A54] text-white shadow-sm"
+            : "tab-btn cursor-pointer min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-all duration-200 text-[#574C4A] hover:text-[#1C1917]";
+        });
+        Object.entries(tabViews).forEach(([key, el]) => {
+          if (key === target) {
+            el.classList.remove("hidden");
+          } else {
+            el.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    /* =========================================================
+       FOTOĞRAF GALERİSİ & LIGHTBOX
+       ========================================================= */
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid");
+      grid.innerHTML = "";
+      CONFIG.gallery.forEach((item) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "cursor-pointer glass-card rounded-2xl p-3 text-left transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2";
+
+        const mediaHtml = item.imageUrl
+          ? `<img src="${item.imageUrl}" alt="${item.title}" class="w-full h-full object-cover" loading="lazy" />`
+          : `<div class="w-full h-full bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-[#9F4A54]/70 gap-2 p-4">
+               <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                 <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+               </svg>
+               <span class="text-[11px] font-medium tracking-wide uppercase">Anı Fotoğrafı Alanı</span>
+             </div>`;
+
+        card.innerHTML = `
+          <div class="aspect-[4/3] rounded-xl overflow-hidden mb-2.5">${mediaHtml}</div>
+          <div class="px-1">
+            <p class="font-editorial text-lg font-semibold text-[#1C1917]">${item.title}</p>
+            <p class="text-[11px] text-[#9F4A54] font-medium">${item.date}</p>
+          </div>
+        `;
+        card.addEventListener("click", () => openLightbox(item));
+        grid.appendChild(card);
+      });
+    }
+
+    function openLightbox(item) {
+      const modal = document.getElementById("lightbox");
+      const media = document.getElementById("lightbox-media");
+      media.innerHTML = item.imageUrl
+        ? `<img src="${item.imageUrl}" alt="${item.title}" class="w-full h-full object-cover" />`
+        : `<div class="w-full h-full bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-[#9F4A54]/75 gap-2 p-6 text-center">
+             <svg class="w-10 h-10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+             </svg>
+             <span class="text-xs font-medium">CONFIG.gallery içinden gerçek fotoğrafınızı ekleyebilirsiniz</span>
+           </div>`;
+      document.getElementById("lightbox-title").textContent = `${item.title} · ${item.date}`;
+      document.getElementById("lightbox-caption").textContent = item.caption;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    document.getElementById("close-lightbox-btn").addEventListener("click", () => {
+      const modal = document.getElementById("lightbox");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    /* =========================================================
+       CANLI SAYAÇ (YIL / AY / GÜN + SAAT / DAKİKA / SANİYE)
+       ========================================================= */
+    function updateCounter() {
+      const start = new Date(CONFIG.meetingDateISO);
+      const now = new Date();
+      if (now < start) return;
+
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+      let hours = now.getHours() - start.getHours();
+      let minutes = now.getMinutes() - start.getMinutes();
+      let seconds = now.getSeconds() - start.getSeconds();
+
+      if (seconds < 0) { seconds += 60; minutes--; }
+      if (minutes < 0) { minutes += 60; hours--; }
+      if (hours < 0) { hours += 24; days--; }
+      if (days < 0) {
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+        months--;
+      }
+      if (months < 0) { months += 12; years--; }
+
+      document.getElementById("cnt-years").textContent = years;
+      document.getElementById("cnt-months").textContent = months;
+      document.getElementById("cnt-days").textContent = days;
+      document.getElementById("cnt-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cnt-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cnt-seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    /* =========================================================
+       ARKA PLAN MÜZİĞİ (DAHİLİ PİYANO SENTETİZÖRÜ / ÖZEL MP3)
+       ========================================================= */
+    let isMusicPlaying = false;
+    let audioEl = null;
+    let audioCtx = null;
+    let melodyTimer = null;
+
+    const melodyNotes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66];
+    let noteStep = 0;
+
+    function playSoftNote() {
+      if (!audioCtx || !isMusicPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(melodyNotes[noteStep % melodyNotes.length], audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.45);
+      noteStep++;
+    }
+
+    function toggleMusic(forcePlay = null) {
+      const targetState = forcePlay !== null ? forcePlay : !isMusicPlaying;
+      if (targetState === isMusicPlaying) return;
+      isMusicPlaying = targetState;
+
+      const btn = document.getElementById("music-toggle-btn");
+      const iconOff = document.getElementById("music-icon-off");
+      const iconOn = document.getElementById("music-icon-on");
+      const label = document.getElementById("music-label");
+
+      btn.setAttribute("aria-pressed", String(isMusicPlaying));
+      iconOff.classList.toggle("hidden", isMusicPlaying);
+      iconOn.classList.toggle("hidden", !isMusicPlaying);
+      label.textContent = isMusicPlaying ? "Müzik Açık" : "Müzik Aç";
+
+      if (CONFIG.customAudioSrc) {
+        if (!audioEl) {
+          audioEl = new Audio(CONFIG.customAudioSrc);
+          audioEl.loop = true;
+        }
+        isMusicPlaying ? audioEl.play().catch(() => {}) : audioEl.pause();
+      } else {
+        if (isMusicPlaying) {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          playSoftNote();
+          melodyTimer = setInterval(playSoftNote, 900);
+        } else {
+          clearInterval(melodyTimer);
+        }
+      }
+    }
+
+    document.getElementById("music-toggle-btn").addEventListener("click", () => toggleMusic());
+
+    /* =========================================================
+       MÜHÜR AÇILIŞI & YAPRAK ANİMASYONU
+       ========================================================= */
+    document.getElementById("open-gift-btn").addEventListener("click", () => {
+      const overlay = document.getElementById("intro-overlay");
+      overlay.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => overlay.remove(), 520);
+      toggleMusic(true);
+    });
+
+    function spawnPetals() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const layer = document.getElementById("petals-layer");
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement("div");
+        el.className = "petal";
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.animationDuration = `${12 + Math.random() * 10}s`;
+        el.style.animationDelay = `${Math.random() * 8}s`;
+        el.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="#D49B9E"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        layer.appendChild(el);
+      }
+    }
+
+    /* Başlat */
+    document.getElementById("meeting-date-label").textContent = CONFIG.meetingDateDisplay;
+    renderQuote(false);
+    renderGallery();
+    updateCounter();
+    setInterval(updateCounter, 1000);
+    spawnPetals();
+  </script>
+</body>
+</html>
